@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "README Refine",
+  "version": "0.1.0",
+  "description": "在 GitHub / Hugging Face / ModelScope 仓库页提炼 README，并基于它提问。自带服务商配置，数据只存本机。",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://api.github.com/*"],
+  "optional_permissions": ["https://*/*", "http://*/*"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "readme-refine@local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "background": {
+    "scripts": ["src/background/background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*", "https://huggingface.co/*", "https://hf-mirror.com/*", "https://modelscope.cn/*", "https://www.modelscope.cn/*"],
+      "js": ["src/shared/pure.js", "src/content/ui.styles.js", "src/content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "README Refine · 设置"
+  }
+}
