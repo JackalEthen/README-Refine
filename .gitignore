@@ -1,5 +1,8 @@
 Temp/
 release/
+design-demos/
+example/
+test/
 *.pem
 *.crx
 *.zip
